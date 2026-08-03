@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, FileDown } from "lucide-react";
 
+import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { socials } from "@/data/socials";
 import { siteConfig } from "@/data/site";
@@ -46,12 +47,16 @@ export function Hero() {
           {siteConfig.tagline}
         </motion.span>
 
-        <motion.h1
-          variants={fadeUp}
-          className="text-balance text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl"
-        >
-          {siteConfig.name}
-        </motion.h1>
+        <motion.div variants={fadeUp} className="flex items-center gap-5 sm:gap-6">
+          <Avatar
+            src={siteConfig.avatarUrl}
+            alt={siteConfig.name}
+            className="h-16 w-16 sm:h-24 sm:w-24"
+          />
+          <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-6xl md:text-7xl">
+            {siteConfig.name}
+          </h1>
+        </motion.div>
 
         <motion.p
           variants={fadeUp}

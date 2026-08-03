@@ -5,7 +5,6 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { CommandPalette } from "@/components/ui/command-palette";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { siteConfig } from "@/data/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
@@ -67,7 +66,6 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <CommandPalette />
           <ThemeToggle />
           <button
             type="button"

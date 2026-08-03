@@ -49,7 +49,11 @@ Projects without an `image` field automatically render a generated gradient cove
 
 ### Resume
 
-`public/resume.pdf` is served at `/resume.pdf` and linked from the hero, navbar command palette, and contact section — replace the file to update it everywhere at once.
+`public/resume.pdf` is served at `/resume.pdf` and linked from the hero and contact section — replace the file to update it everywhere at once.
+
+### Avatar
+
+The hero shows a circular photo next to the name (`src/components/ui/avatar.tsx`). It currently points at a generated placeholder, `public/avatar.svg`. Drop your own photo in `public/` and update `avatarUrl` in `src/data/site.ts` to use it.
 
 ## Architecture
 
@@ -57,7 +61,7 @@ Projects without an `image` field automatically render a generated gradient cove
 src/
   app/            Routes, layout, metadata, sitemap.ts, robots.ts, generated icon/OG image
   components/
-    ui/           Small, reusable primitives (Button, Badge, Card, Reveal, ThemeToggle, CommandPalette…)
+    ui/           Small, reusable primitives (Button, Badge, Card, Reveal, ThemeToggle, Avatar…)
     layout/       Navbar, Footer, ThemeProvider, PageTransition
     sections/     One component per homepage section (Hero, About, Skills, Projects, Experience, Contact)
   data/           All portfolio content — the only place you should need to edit
@@ -67,7 +71,6 @@ src/
 
 ## Notable features
 
-- Command palette (`Cmd/Ctrl+K`) to jump to any section, project, or social link
 - Scroll progress bar, back-to-top button, active-section nav highlighting with an animated underline
 - Project search + category filtering
 - Contact form validates client-side and hands off to a `mailto:` link — no backend or API keys required
