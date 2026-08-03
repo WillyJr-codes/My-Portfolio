@@ -51,9 +51,9 @@ Projects without an `image` field automatically render a generated gradient cove
 
 `public/resume.pdf` is served at `/resume.pdf` and linked from the hero and contact section — replace the file to update it everywhere at once.
 
-### Avatar
+### Hero photo
 
-The hero shows a circular photo next to the name (`src/components/ui/avatar.tsx`). It currently points at a generated placeholder, `public/avatar.svg`. Drop your own photo in `public/` and update `avatarUrl` in `src/data/site.ts` to use it.
+The hero shows a large squircle portrait on the left in a "liquid glass" frame — layered frosted panels, an ambient color glow, and a specular sheen (`src/components/ui/hero-portrait.tsx`). It points at `public/avatar.jfif` — drop a different photo in `public/` and update `heroPhotoUrl` in `src/data/site.ts` to swap it.
 
 ## Architecture
 
@@ -61,7 +61,7 @@ The hero shows a circular photo next to the name (`src/components/ui/avatar.tsx`
 src/
   app/            Routes, layout, metadata, sitemap.ts, robots.ts, generated icon/OG image
   components/
-    ui/           Small, reusable primitives (Button, Badge, Card, Reveal, ThemeToggle, Avatar…)
+    ui/           Small, reusable primitives (Button, Badge, Card, Reveal, ThemeToggle, HeroPortrait…)
     layout/       Navbar, Footer, ThemeProvider, PageTransition
     sections/     One component per homepage section (Hero, About, Skills, Projects, Experience, Contact)
   data/           All portfolio content — the only place you should need to edit

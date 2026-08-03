@@ -33,8 +33,8 @@ export const siteConfig = {
 
   resumeUrl: "/resume.pdf",
 
-  /** Shown next to the name in the hero. Swap /public/avatar.svg for a real photo (jpg/png/webp) and update this path. */
-  avatarUrl: "/avatar.svg",
+  /** The large glass-framed portrait in the hero. */
+  heroPhotoUrl: "/avatar.jfif",
 
   keywords: [
     "Mohammed Walid",
