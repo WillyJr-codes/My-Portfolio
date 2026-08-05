@@ -53,7 +53,7 @@ Projects without an `image` field automatically render a generated gradient cove
 
 ### Hero photo
 
-The hero shows a large squircle portrait on the left in a "liquid glass" frame — layered frosted panels, an ambient color glow, and a specular sheen (`src/components/ui/hero-portrait.tsx`). It points at `public/avatar.jfif` — drop a different photo in `public/` and update `heroPhotoUrl` in `src/data/site.ts` to swap it.
+The hero shows a large squircle portrait on the left in a "liquid glass" frame — layered frosted panels, an ambient color glow, and a specular sheen (`src/components/ui/hero-portrait.tsx`). It points at `public/avatar.jpg` — drop a different photo in `public/` and update `heroPhotoUrl` in `src/data/site.ts` to swap it. Stick to standard extensions (`.jpg`, `.png`, `.webp`) — Next.js's production image optimizer rejects less common ones like `.jfif` with a 400.
 
 ## Architecture
 

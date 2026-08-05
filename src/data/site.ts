@@ -34,7 +34,7 @@ export const siteConfig = {
   resumeUrl: "/resume.pdf",
 
   /** The large glass-framed portrait in the hero. */
-  heroPhotoUrl: "/avatar.jfif",
+  heroPhotoUrl: "/avatar.jpg",
 
   keywords: [
     "Mohammed Walid",
