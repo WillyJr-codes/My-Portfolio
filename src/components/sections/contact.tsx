@@ -100,7 +100,7 @@ export function Contact() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-8">
-              <Button href={siteConfig.resumeUrl} variant="secondary" download>
+              <Button href={siteConfig.resumeUrl} variant="secondary" download="Mohammed-Walid-Resume.pdf">
                 <FileDown size={16} />
                 Download Resume
               </Button>

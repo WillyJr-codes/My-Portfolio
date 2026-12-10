@@ -85,7 +85,7 @@ export function Hero() {
             <Button href="#contact" variant="secondary" size="lg">
               Get in Touch
             </Button>
-            <Button href={siteConfig.resumeUrl} variant="ghost" size="lg" external={false} download>
+            <Button href={siteConfig.resumeUrl} variant="ghost" size="lg" external={false} download="Mohammed-Walid-Resume.pdf">
               <FileDown size={16} />
               Resume
             </Button>

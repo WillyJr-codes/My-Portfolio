@@ -57,6 +57,18 @@ export function Button(props: ButtonProps) {
   if ("href" in props && props.href) {
     const { href, external, download } = props;
     const isExternal = external ?? href.startsWith("http");
+
+    // Downloads use a plain anchor so client-side routing never intercepts the click.
+    if (download) {
+      return (
+        <motion.span whileTap={{ y: 1 }} className="inline-block">
+          <a href={href} className={classes} download={download}>
+            {children}
+          </a>
+        </motion.span>
+      );
+    }
+
     return (
       <motion.span whileTap={{ y: 1 }} className="inline-block">
         <Link
