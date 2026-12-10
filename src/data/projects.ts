@@ -1,4 +1,6 @@
-export type ProjectCategory = "Full-Stack" | "Game Dev";
+import { siteConfig } from "./site";
+
+export type ProjectCategory = "Full-Stack" | "Requirements" | "Game Dev";
 
 export interface Project {
   slug: string;
@@ -9,10 +11,12 @@ export interface Project {
   category: ProjectCategory;
   period: string;
   featured: boolean;
-  /** "shipped" projects link out to a repo; "in-progress" ones just show a status badge. */
-  status: "shipped" | "in-progress";
+  /** "in-progress" shows a "Building" badge; "coming-soon" shows a "Coming soon" badge. */
+  status: "shipped" | "in-progress" | "coming-soon";
   githubUrl?: string;
   liveUrl?: string;
+  /** Optional call-to-action shown as the card's primary link, e.g. an early-access request. */
+  cta?: { label: string; href: string };
   /**
    * Optional screenshot, e.g. "/projects/hr-system.png".
    * When omitted, ProjectCard renders a generated gradient cover instead —
@@ -23,6 +27,61 @@ export interface Project {
 
 /** Every project card on the site is generated from this array — add, remove, or reorder freely. */
 export const projects: Project[] = [
+  {
+    slug: "loop",
+    title: "LOOP",
+    description:
+      "A commitment manager that keeps track of what you owe people, what they owe you, and what you need to do for yourself, so nothing you promised slips through.",
+    bullets: [
+      "Tracks commitments in three directions (I owe, they owe me, for myself) with due dates, reminders, and per-person balances.",
+      "Overview of late, today, and upcoming items, plus quick capture, search, and keyboard shortcuts.",
+      "Supabase Postgres and Auth with Row Level Security on every table; the app never uses the service-role key.",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "shadcn/ui"],
+    category: "Full-Stack",
+    period: "Dec 2026",
+    featured: true,
+    status: "coming-soon",
+    cta: {
+      label: "Request early access",
+      href: `mailto:${siteConfig.email}?subject=${encodeURIComponent("LOOP early access")}&body=${encodeURIComponent("Hi Mohammed, I'd like early access to LOOP.")}`,
+    },
+  },
+  {
+    slug: "mini-jira",
+    title: "Mini-Jira",
+    description:
+      "A team task manager deployed on AWS: managers assign work across teams, employees see only their own team's tasks, and everything runs in a high-availability, two-zone setup.",
+    bullets: [
+      "Role-based access with team isolation enforced server-side through DynamoDB global secondary indexes, so employees can't reach other teams' tasks.",
+      "Kanban board with drag-and-drop, comments, image attachments, and an audit log of status changes.",
+      "Event-driven backend: SNS and SQS fan out task assignments, Lambda resizes uploads and sends a daily digest via EventBridge.",
+      "EC2 auto-scaling behind an Application Load Balancer across two availability zones, with the React app served from S3 through CloudFront.",
+    ],
+    stack: ["React", "Express", "AWS", "DynamoDB", "Lambda", "Cognito", "Tailwind CSS"],
+    category: "Full-Stack",
+    period: "May 2026",
+    featured: true,
+    status: "shipped",
+    githubUrl: "https://github.com/WillyJr-codes/Mini-Jira",
+  },
+  {
+    slug: "clinicbook",
+    title: "ClinicBook",
+    description:
+      "Online appointment booking for the GIU University Health Center, specified and prototyped as a five-person team for the Requirements Engineering course.",
+    bullets: [
+      "Wrote the Software Requirements Specification covering patients, receptionists, and clinicians, including confidential appointments that hide their type from reception.",
+      "Built a clickable prototype that demonstrates the SRS and opens offline as a single HTML file.",
+      "Worked across two milestones in a branch-per-iteration Git workflow with hooks that block force pushes and secrets.",
+    ],
+    stack: ["Requirements", "React", "TypeScript", "Vite", "Tailwind CSS"],
+    category: "Requirements",
+    period: "Nov – Dec 2026",
+    featured: false,
+    status: "shipped",
+    githubUrl: "https://github.com/WillyJr-codes/incs508-ws26-ClinicBook",
+  },
   {
     slug: "hr-system-payroll",
     title: "HR System — Payroll-Tracking Service",
@@ -127,4 +186,4 @@ export const projects: Project[] = [
   },
 ];
 
-export const projectCategories: ProjectCategory[] = ["Full-Stack", "Game Dev"];
+export const projectCategories: ProjectCategory[] = ["Full-Stack", "Requirements", "Game Dev"];

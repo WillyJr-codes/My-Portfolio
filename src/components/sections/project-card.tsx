@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Mail } from "lucide-react";
 import Image from "next/image";
 
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="transition-transform duration-500 group-hover:scale-105">
+            <div className="h-full transition-transform duration-500 group-hover:scale-105">
               <ProjectCover title={project.title} category={project.category} />
             </div>
           )}
@@ -34,6 +34,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <div className="absolute left-3 top-3 flex flex-wrap gap-2">
             {project.featured && <Badge variant="accent">Featured</Badge>}
             {project.status === "in-progress" && <Badge variant="outline">Building</Badge>}
+            {project.status === "coming-soon" && (
+              <Badge variant="outline" className="bg-background/70 backdrop-blur-sm">
+                Coming soon
+              </Badge>
+            )}
           </div>
         </div>
 
@@ -60,6 +65,15 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
 
           <div className="mt-6 flex items-center gap-4 border-t border-border pt-4 text-sm">
+            {project.cta && (
+              <a
+                href={project.cta.href}
+                className="inline-flex items-center gap-1.5 font-medium text-accent transition-colors hover:text-foreground"
+              >
+                <Mail size={15} />
+                {project.cta.label}
+              </a>
+            )}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}

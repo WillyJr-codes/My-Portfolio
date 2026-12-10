@@ -36,7 +36,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Projects"
           title="Things I've built."
-          description="A mix of shipped full-stack platforms and a couple of game-dev side projects."
+          description="Full-stack platforms, cloud work, team coursework, and a couple of game-dev side projects."
         />
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

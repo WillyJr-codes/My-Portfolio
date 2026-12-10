@@ -1,9 +1,10 @@
-import { Code2, Gamepad2 } from "lucide-react";
+import { ClipboardList, Code2, Gamepad2 } from "lucide-react";
 
 import type { ProjectCategory } from "@/data/projects";
 
 const categoryIcon: Record<ProjectCategory, typeof Code2> = {
   "Full-Stack": Code2,
+  Requirements: ClipboardList,
   "Game Dev": Gamepad2,
 };
 
