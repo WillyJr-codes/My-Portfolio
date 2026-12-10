@@ -20,9 +20,10 @@ export const siteConfig = {
 
   currentlyBuilding: {
     label: "Currently building",
-    title: "Study Buddy Matcher",
-    description: "An event-driven microservices platform for matching study partners.",
-    stack: ["Prisma", "NeonDB", "GraphQL", "Kafka", "Docker", "React"],
+    title: "LOOP",
+    description:
+      "A commitment manager that tracks what you owe people, what they owe you, and what you need to do for yourself. Coming soon.",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
   },
 
   email: "mohammedwalid05@outlook.com",
