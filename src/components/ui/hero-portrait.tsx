@@ -34,7 +34,7 @@ export function HeroPortrait({ src, alt, className }: HeroPortraitProps) {
 
       <motion.div
         whileHover={{ scale: 1.02, rotate: -0.4 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.4, ease: [0.3, 0.7, 0.2, 1] }}
         className="relative h-full w-full overflow-hidden rounded-[30%] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] ring-1 ring-black/5"
       >
         <Image

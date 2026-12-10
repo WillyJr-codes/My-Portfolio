@@ -57,7 +57,7 @@ export function Projects() {
                   <motion.span
                     layoutId="project-filter-pill"
                     className="absolute inset-0 rounded-full bg-accent"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    transition={{ duration: 0.4, ease: [0.3, 0.7, 0.2, 1] }}
                   />
                 )}
                 <span className="relative">{item}</span>

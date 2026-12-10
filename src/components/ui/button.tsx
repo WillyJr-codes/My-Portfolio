@@ -10,7 +10,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent text-accent-foreground hover:brightness-110",
+        primary:
+          "overflow-hidden bg-accent text-accent-foreground hover:brightness-110 before:pointer-events-none before:absolute before:inset-0 before:-translate-x-full before:bg-linear-to-r before:from-transparent before:via-white/35 before:to-transparent before:transition-transform before:duration-700 before:ease-(--ease-loop) hover:before:translate-x-full motion-reduce:before:hidden",
         secondary:
           "bg-muted text-foreground border border-border hover:border-border-strong hover:bg-background-elevated",
         ghost: "text-foreground hover:bg-muted",
@@ -57,7 +58,7 @@ export function Button(props: ButtonProps) {
     const { href, external, download } = props;
     const isExternal = external ?? href.startsWith("http");
     return (
-      <motion.span whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }} className="inline-block">
+      <motion.span whileTap={{ y: 1 }} className="inline-block">
         <Link
           href={href}
           className={classes}
@@ -76,7 +77,7 @@ export function Button(props: ButtonProps) {
     props as ButtonAsButton;
 
   return (
-    <motion.button whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }} className={classes} {...rest}>
+    <motion.button whileTap={{ y: 1 }} className={classes} {...rest}>
       {children}
     </motion.button>
   );

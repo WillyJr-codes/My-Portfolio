@@ -10,6 +10,7 @@ import { siteConfig } from "@/data/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { easeOut } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 const sectionIds = siteConfig.nav.map((item) => item.href.replace("#", ""));
@@ -18,6 +19,7 @@ export function Navbar() {
   const { isScrolled } = useScrollProgress();
   const activeSection = useActiveSection(sectionIds);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
   useLockBodyScroll(menuOpen);
 
   return (
@@ -39,26 +41,35 @@ export function Navbar() {
           <span className="text-accent">.</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 md:flex" onPointerLeave={() => setHovered(null)}>
           {siteConfig.nav.map((item) => {
             const isActive = activeSection === item.href.replace("#", "");
             return (
-              <li key={item.href} className="relative">
+              <li key={item.href} className="relative" onPointerEnter={() => setHovered(item.href)}>
                 <Link
                   href={item.href}
                   className={cn(
-                    "relative block px-4 py-2 text-sm font-medium transition-colors",
+                    "relative block rounded-lg px-4 py-2 text-sm font-medium transition-colors",
                     isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {item.label}
+                  {hovered === item.href && (
+                    <motion.span
+                      layoutId="navbar-hover-pill"
+                      className="absolute inset-0 rounded-lg bg-muted/60"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.4, ease: easeOut }}
+                    />
+                  )}
                   {isActive && (
                     <motion.span
                       layoutId="navbar-active-pill"
-                      className="absolute inset-x-2 -bottom-px h-px bg-accent"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-muted"
+                      transition={{ duration: 0.4, ease: easeOut }}
                     />
                   )}
+                  <span className="relative">{item.label}</span>
                 </Link>
               </li>
             );
@@ -85,7 +96,7 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.3, ease: easeOut }}
             className="overflow-hidden border-b border-border bg-background md:hidden"
           >
             <ul className="flex flex-col gap-1 px-6 py-4">

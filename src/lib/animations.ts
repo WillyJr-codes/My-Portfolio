@@ -1,14 +1,14 @@
 import type { Transition, Variants } from "framer-motion";
 
-/** Shared easing curve — a gentle deceleration used across every animated component. */
-export const easeOut: Transition["ease"] = [0.16, 1, 0.3, 1];
+/** LOOP's easing curve (cubic-bezier(0.3, 0.7, 0.2, 1)), used by every animation on the site. */
+export const easeOut: Transition["ease"] = [0.3, 0.7, 0.2, 1];
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: easeOut },
+    transition: { duration: 0.55, ease: easeOut },
   },
 };
 
