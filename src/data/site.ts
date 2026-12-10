@@ -22,7 +22,7 @@ export const siteConfig = {
     label: "Currently building",
     title: "LOOP",
     description:
-      "A commitment manager that tracks what you owe people, what they owe you, and what you need to do for yourself. Coming soon.",
+      "A commitment manager with an AI assistant built in: capture an idea or a promise, and LOOP researches it, compares your options, and turns it into a plan of milestones and tasks. Coming soon.",
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
   },
 

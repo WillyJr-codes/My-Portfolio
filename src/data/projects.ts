@@ -31,8 +31,9 @@ export const projects: Project[] = [
     slug: "loop",
     title: "LOOP",
     description:
-      "A commitment manager that keeps track of what you owe people, what they owe you, and what you need to do for yourself, so nothing you promised slips through.",
+      "Not another to-do list: a commitment manager with an AI assistant that takes what you capture and moves it forward, researching ideas, analyzing documents, comparing options, and turning plans into milestones and tasks.",
     bullets: [
+      "AI help on every captured item: background research, document analysis, side-by-side comparisons, and reports that turn into actionable plans.",
       "Tracks commitments in three directions (I owe, they owe me, for myself) with due dates, reminders, and per-person balances.",
       "Overview of late, today, and upcoming items, plus quick capture, search, and keyboard shortcuts.",
       "Supabase Postgres and Auth with Row Level Security on every table; the app never uses the service-role key.",
